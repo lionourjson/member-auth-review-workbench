@@ -17,6 +17,16 @@ describe('认证审核工作台', () => {
   fireEvent.change(input,{target:{value:'原'.repeat(200)}}); expect(drawerButton('驳回申请')).toBeEnabled();
   fireEvent.change(input,{target:{value:'原'.repeat(201)}}); expect(drawerButton('驳回申请')).toBeDisabled(); expect(screen.getByText('201/200')).toBeInTheDocument();
  });
+ it('审核抽屉和放大预览都使用申请材料图片，旋转按钮更新图片角度',()=>{
+  render(<Applications/>); fireEvent.click(screen.getAllByRole('button',{name:/审核/})[0]);
+  const thumbnail=screen.getByRole('img',{name:'企业营业执照.png'});
+  expect(thumbnail).toHaveAttribute('src','/mock/license.svg');
+  fireEvent.click(thumbnail.closest('button')!);
+  const preview=screen.getAllByRole('img',{name:'企业营业执照.png'})[1];
+  expect(preview).toHaveAttribute('src','/mock/license.svg');
+  fireEvent.click(screen.getByRole('button',{name:/旋转图片/}));
+  expect(preview).toHaveStyle({transform:'rotate(90deg)'});
+ });
  it('无 member_auth.review 权限时不渲染操作列，但仍显示申请',()=>{
   render(<Applications canReview={false}/>); expect(screen.queryByRole('columnheader',{name:'操作'})).not.toBeInTheDocument(); expect(screen.queryByRole('button',{name:/审核/})).not.toBeInTheDocument(); expect(screen.getByText('星河智能科技有限公司')).toBeInTheDocument();
  });
