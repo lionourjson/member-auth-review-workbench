@@ -2,6 +2,8 @@
 
 React、TypeScript 与 TDesign 实现的 `/member-auth/applications` 演示页，包含四状态申请列表、日期与企业筛选、权限控制、审核抽屉、材料预览及旋转、候选企业选择、名册联系人选项和通过/驳回流程。全部样例数据为虚构数据。
 
+公开 GitHub 仓库：[member-auth-review-workbench](https://github.com/lionourjson/member-auth-review-workbench)。
+
 ## 本地运行
 
 ```sh

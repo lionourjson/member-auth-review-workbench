@@ -9,6 +9,7 @@ test('capture four tabs, review drawer and rejection validation', async ({ page 
   await page.screenshot({path:path.join(out,`${label}.png`),fullPage:true});
  }
  await page.locator('.t-tabs__nav-item').nth(0).click(); await page.getByRole('button',{name:/审核/}).first().click();
+ await page.setViewportSize({ width: 1800, height: 1100 });
  await expect(page.getByText('申请信息')).toBeVisible(); await page.screenshot({path:path.join(out,'review-drawer.png'),fullPage:true});
  await page.getByPlaceholder('驳回时请填写原因（5–200 字）').fill('原因四字');
  await expect(page.getByRole('button',{name:'驳回申请'})).toBeDisabled();
