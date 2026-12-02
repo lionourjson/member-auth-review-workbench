@@ -27,6 +27,26 @@ describe('认证审核工作台', () => {
   fireEvent.click(screen.getByRole('button',{name:/旋转图片/}));
   expect(preview).toHaveStyle({transform:'rotate(90deg)'});
  });
+ it('存在多份证明材料时点击不同材料预览对应图片并重置旋转角度',()=>{
+  render(<Applications initialApplications={[{
+   id:'app-multi',name:'陈知夏',company:'星河智能科技有限公司',title:'运营总监',submitted:'2025-05-18',status:'pending',
+   materials:[
+    {name:'企业营业执照.png',url:'/mock/license.svg'},
+    {name:'在职证明.png',url:'/mock/employment.svg'}
+   ]
+  }]}/>);
+  fireEvent.click(screen.getAllByRole('button',{name:/审核/})[0]);
+  const firstThumb=screen.getByRole('img',{name:'企业营业执照.png'});
+  fireEvent.click(firstThumb.closest('button')!);
+  fireEvent.click(screen.getByRole('button',{name:/旋转图片/}));
+  expect(document.querySelector('.preview-image')).toHaveAttribute('src','/mock/license.svg');
+  expect(document.querySelector('.preview-image')).toHaveStyle({transform:'rotate(90deg)'});
+  const secondThumb=screen.getByRole('img',{name:'在职证明.png'});
+  fireEvent.click(secondThumb.closest('button')!);
+  expect(document.querySelector('.preview-image')).toHaveAttribute('src','/mock/employment.svg');
+  expect(document.querySelector('.preview-image')).toHaveAttribute('alt','在职证明.png');
+  expect(document.querySelector('.preview-image')).toHaveStyle({transform:'rotate(0deg)'});
+ });
  it('无 member_auth.review 权限时不渲染操作列，但仍显示申请',()=>{
   render(<Applications canReview={false}/>); expect(screen.queryByRole('columnheader',{name:'操作'})).not.toBeInTheDocument(); expect(screen.queryByRole('button',{name:/审核/})).not.toBeInTheDocument(); expect(screen.getByText('星河智能科技有限公司')).toBeInTheDocument();
  });
